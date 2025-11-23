@@ -1,0 +1,12 @@
+{
+    "name": "student/lab1-site",
+    "description": "Lab 1 company site with unit tests",
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "files": [
+            "lib/helpers.php"
+        ]
+    }
+}

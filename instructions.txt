@@ -1,0 +1,67 @@
+ІНСТРУКЦІЯ ЗАПУСКУ ЮНІТ- ТА ІНТЕГРАЦІЙНИХ ТЕСТІВ ДЛЯ ЛАБОРАТОРНОЇ РОБОТИ
+
+1. Встановлення залежностей (якщо ще не виконувалось)
+
+   Відкрийте термінал / cmd у кореневій папці проєкту (там, де знаходиться composer.json) і виконайте:
+
+       composer install
+
+   Після цього зʼявиться папка vendor з PHPUnit та автозавантажувачем.
+
+2. Підготовка бази даних
+
+   Переконайтеся, що у вас створена база даних `lab1` і налаштовані параметри підключення у файлі db.php:
+
+       $conn = new mysqli('localhost', 'root', '', 'lab1');
+
+   Створіть (або оберіть) цю базу у вашому MySQL-сервері (XAMPP / Laragon / Denwer тощо).
+
+3. Імпорт тестових фікстур
+
+   У корені проєкту (там, де index.php) виконайте команду:
+
+       mysql -u root -p lab1 < tests/fixtures/test_data.sql
+
+   Якщо пароль для користувача root відсутній, можна виконати:
+
+       mysql -u root lab1 < tests/fixtures/test_data.sql
+
+   Ця команда очистить таблиці settings, services, news та додасть тестові записи,
+   які використовуються інтеграційними тестами.
+
+4. Запуск усіх тестів (юніт + інтеграційні)
+
+   У терміналі виконайте:
+
+       vendor/bin/phpunit
+
+   Будуть запущені:
+     - HelpersTest (юніт-тести для lib/helpers.php)
+     - IndexIntegrationTest (інтеграційні тести для index.php + БД)
+     - MockDbIntegrationTest (тести з використанням Mock/Spy обʼєкта)
+
+5. Запуск лише інтеграційних тестів для index.php
+
+       vendor/bin/phpunit --filter IndexIntegrationTest
+
+6. Запуск тестів із Mock/Spy-обʼєктами
+
+       vendor/bin/phpunit --filter MockDbIntegrationTest
+
+7. Зручний читабельний вивід (TestDox)
+
+       vendor/bin/phpunit --testdox
+
+8. Типові скріншоти для звіту
+
+   - виконання `composer install`
+   - імпорт фікстур `mysql -u root lab1 < tests/fixtures/test_data.sql`
+   - запуск `vendor/bin/phpunit`
+   - запуск `vendor/bin/phpunit --filter IndexIntegrationTest`
+   - запуск `vendor/bin/phpunit --filter MockDbIntegrationTest`
+   - запуск `vendor/bin/phpunit --testdox`
+   - команда `tree /F` для демонстрації структури проєкту
+   - команда `vendor/bin/phpunit --version` для показу версії PHPUnit
+
+Після успішного проходження всіх тестів ви можете робити скріншоти виводу терміналу
+та додавати їх до звіту як підтвердження виконання лабораторної роботи.
